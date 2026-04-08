@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INSIDE LVMH</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0d1b2a;
+    --cream: #f5f0e8;
+    --white: #ffffff;
+    --dark-navy: #0a1520;
+    --gold: #c9a96e;
+    --text-dark: #1a1a1a;
+    --text-mid: #555;
+    --text-light: #888;
+    --tag-bg: #f0ede8;
+  }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px;
+    height: 64px;
+  }
+
+  .nav-logo {
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.1;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .nav-logo span { display: block; font-weight: 300; font-size: 13px; letter-spacing: 3px; }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: white; }
+
+  .nav-right {
+    display: flex; align-items: center; gap: 20px;
+  }
+
+  .nav-right a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 6px;
+    transition: color 0.2s;
+  }
+
+  .nav-right a:hover { color: white; }
+
+  .nav-divider { width: 1px; height: 20px; background: rgba(255,255,255,0.3); }
+
+  /* HERO */
+  .hero {
+    margin-top: 64px;
+    height: 540px;
+    background: linear-gradient(to right, rgba(10,21,32,0.75) 40%, rgba(10,21,32,0.1) 100%),
+      url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1400&q=80') center/cover no-repeat;
+    display: flex; align-items: center;
+    padding: 60px;
+    position: relative;
+  }
+
+  .hero-content { max-width: 500px; }
+
+  .hero h1 {
+    color: white;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 44px;
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  .hero p {
+    color: rgba(255,255,255,0.85);
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.7;
+    max-width: 380px;
+  }
+
+  /* SECTIONS */
+  section { padding: 60px 60px; }
+
+  .section-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-dark);
+    margin-bottom: 36px;
+  }
+
+  /* CONTENT GRID */
+  .content-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .card { cursor: pointer; }
+
+  .card-img {
+    width: 100%;
+    aspect-ratio: 16/10;
+    object-fit: cover;
+    background: #ddd;
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .card-tags {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .tag {
+    background: var(--tag-bg);
+    border: 1px solid #ddd;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    color: var(--text-mid);
+  }
+
+  .card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.35;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+  }
+
+  .card-meta {
+    font-size: 10px;
+    color: var(--text-light);
+    letter-spacing: 0.5px;
+  }
+
+  .card-meta span { margin: 0 4px; }
+
+  .btn-outline {
+    display: inline-block;
+    margin-top: 36px;
+    border: 1px solid var(--text-dark);
+    padding: 12px 28px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--text-dark);
+    transition: background 0.2s, color 0.2s;
+    cursor: pointer;
+    background: transparent;
+  }
+
+  .btn-outline:hover { background: var(--text-dark); color: white; }
+
+  /* RECRUITMENT SECTION */
+  .bg-cream { background: var(--cream); }
+
+  /* REGISTRATION BANNER */
+  .reg-banner {
+    background: var(--navy);
+    padding: 0;
+  }
+
+  .reg-inner {
+    background: var(--cream);
+    margin: 0 auto;
+    max-width: 760px;
+    text-align: center;
+    padding: 64px 40px;
+  }
+
+  .reg-inner p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--text-dark);
+    margin-bottom: 32px;
+  }
+
+  .btn-reg {
+    display: inline-block;
+    border: 1px solid var(--text-dark);
+    padding: 14px 48px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--text-dark);
+    background: transparent;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .btn-reg:hover { background: var(--text-dark); color: white; }
+
+  /* FOCUS OF THE MONTH */
+  .focus-section {
+    padding: 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .focus-left h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  .focus-img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    background: #bbb;
+  }
+
+  .focus-right {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .focus-card {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .focus-card-img {
+    width: 120px;
+    aspect-ratio: 1;
+    object-fit: cover;
+    background: #ccc;
+  }
+
+  .focus-card-body {}
+
+  .focus-card-body h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.3;
+    margin-bottom: 6px;
+    margin-top: 6px;
+  }
+
+  .focus-card-body p {
+    font-size: 11px;
+    color: var(--text-light);
+    line-height: 1.5;
+  }
+
+  /* JOB OFFERS */
+  .jobs-section {
+    background: var(--navy);
+    text-align: center;
+    padding: 100px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .jobs-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=60') center/cover;
+    opacity: 0.12;
+  }
+
+  .jobs-section p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    color: white;
+    margin-bottom: 32px;
+    position: relative;
+  }
+
+  .btn-white {
+    position: relative;
+    display: inline-block;
+    border: 1px solid white;
+    padding: 14px 48px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: white;
+    background: transparent;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .btn-white:hover { background: white; color: var(--navy); }
+
+  /* LATEST NEWS */
+  .news-section { background: var(--cream); padding: 60px; }
+
+  .news-card {
+    background: var(--navy);
+    color: white;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 300px;
+    overflow: hidden;
+  }
+
+  .news-card-body {
+    padding: 48px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .news-card-body h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1.3;
+    margin-bottom: 16px;
+  }
+
+  .news-card-body p {
+    font-size: 12px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 32px;
+  }
+
+  .news-card-body a {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: white;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,0.4);
+    padding-bottom: 2px;
+    display: inline-block;
+    width: fit-content;
+  }
+
+  .news-card-img {
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+    object-fit: cover;
+    background: #335;
+    display: block;
+  }
+
+  /* SIGN UP BANNER */
+  .signup-banner {
+    background: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=60') center/cover;
+    text-align: center;
+    padding: 80px 60px;
+    position: relative;
+  }
+
+  .signup-banner::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: rgba(0,0,0,0.55);
+  }
+
+  .signup-inner {
+    position: relative;
+    background: rgba(245,240,232,0.95);
+    display: inline-block;
+    padding: 20px 48px;
+  }
+
+  .signup-inner a {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dark);
+    text-decoration: none;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    padding: 60px;
+    color: white;
+  }
+
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+    margin-bottom: 48px;
+  }
+
+  .footer-logo {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 1.1;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .footer-logo span { display: block; font-weight: 300; font-size: 24px; letter-spacing: 4px; }
+
+  .footer-col h4 {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 16px;
+  }
+
+  .social-icons {
+    display: flex; gap: 14px; flex-wrap: wrap;
+  }
+
+  .social-icons a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 18px;
+    transition: color 0.2s;
+  }
+
+  .social-icons a:hover { color: white; }
+
+  .footer-col a {
+    display: block;
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    transition: color 0.2s;
+  }
+
+  .footer-col a:hover { color: white; }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding-top: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-bottom-links {
+    display: flex; gap: 24px;
+  }
+
+  .footer-bottom-links a {
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+  }
+
+  .footer-bottom-links a:hover { color: white; }
+
+  .footer-accessibility {
+    font-size: 10px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 1px;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  /* Card images using colored backgrounds to simulate real images */
+  .card-img-cert { background: linear-gradient(135deg, #1a2a4a 0%, #2d4a7a 100%); }
+  .card-img-about { background: linear-gradient(135deg, #e8e0d5 0%, #c4b49a 100%); }
+  .card-img-creation { background: linear-gradient(135deg, #8fa89a 0%, #6b8878 100%); }
+  .card-img-ops { background: linear-gradient(135deg, #7a9bbf 0%, #5a7fa8 100%); }
+  .card-img-rec1 { background: linear-gradient(135deg, #8a6a5a 0%, #6a4a3a 100%); }
+  .card-img-focus1 { background: linear-gradient(135deg, #c9a0a0 0%, #a07060 100%); }
+  .card-img-focus2 { background: linear-gradient(135deg, #8fa89a 0%, #6b8878 100%); }
+
+  .card-img-rect {
+    width: 100%; height: 180px; display: block; margin-bottom: 12px;
+  }
+
+  .focus-img-real {
+    width: 100%; height: 300px; object-fit: cover; background: linear-gradient(135deg, #c9a0a0 0%, #7a5550 100%);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .focus-card-img-real {
+    width: 120px; height: 120px; display: block;
+  }
+
+  .news-img-real {
+    width: 100%; height: 100%; min-height: 300px; background: linear-gradient(135deg, #3a5a7a, #1a3a5a);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* Fake card images */
+  .fake-img {
+    width: 100%; display: block; margin-bottom: 12px;
+    position: relative; overflow: hidden;
+  }
+
+  .fake-img::after {
+    content: '';
+    display: block;
+    padding-bottom: 62%;
+  }
+
+  .fake-img-inner {
+    position: absolute; inset: 0;
+  }
+
+  /* Navigation arrows */
+  .nav-arrows {
+    display: flex; gap: 8px; justify-content: flex-end; margin-top: 20px;
+  }
+
+  .arrow-btn {
+    width: 36px; height: 36px; border: 1px solid #ccc;
+    background: white; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    font-size: 14px; transition: background 0.2s;
+  }
+
+  .arrow-btn:hover { background: var(--text-dark); color: white; }
+
+  img { max-width: 100%; }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-logo">INSIDE<span>LVMH</span></div>
+  <ul class="nav-links">
+    <li><a href="#">Métiers &amp; Careers</a></li>
+    <li><a href="#">Join LVMH</a></li>
+    <li><a href="#">Explore Luxury</a></li>
+    <li><a href="#">Certificate</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="#">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      Search
+    </a>
+    <div class="nav-divider"></div>
+    <a href="#">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Login
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <h1>Welcome to INSIDE LVMH</h1>
+    <p>Discover the world of LVMH, immerse yourself into the luxury industry and explore your next career move.</p>
+  </div>
+</div>
+
+<!-- MOST WATCHED CONTENT -->
+<section style="background: white;">
+  <div class="section-title">Most Watched Content</div>
+  <div class="content-grid">
+
+    <div class="card">
+      <div class="fake-img">
+        <div class="fake-img-inner" style="background: linear-gradient(135deg,#1a2a4a,#2d4a7a); display:flex; align-items:flex-end; justify-content:center; padding:16px;">
+          <span style="color:rgba(255,255,255,0.6); font-size:10px; letter-spacing:2px; text-transform:uppercase;">INSIDE LVMH CERTIFICATE</span>
+        </div>
+      </div>
+      <div class="card-tags"><span class="tag">Certificate</span></div>
+      <h3>Discover the INSIDE LVMH Certificate</h3>
+      <div class="card-meta">Article <span>·</span> 5 min <span>·</span> 👁 1,288,696 <span>·</span> 05/18/2021</div>
+    </div>
+
+    <div class="card">
+      <div class="fake-img">
+        <div class="fake-img-inner" style="background: linear-gradient(135deg,#e8e0d5,#c4b49a); display:grid; grid-template-columns: repeat(3,1fr); gap:3px; padding:3px;">
+          <div style="background:#2a2a3a; aspect-ratio:1;"></div>
+          <div style="background:#7a6a5a; aspect-ratio:1;"></div>
+          <div style="background:#4a3a6a; aspect-ratio:1;"></div>
+          <div style="background:#6a8a9a; aspect-ratio:1;"></div>
+          <div style="background:#d4b080; aspect-ratio:1;"></div>
+          <div style="background:#3a5a4a; aspect-ratio:1;"></div>
+        </div>
+      </div>
+      <div class="card-tags"><span class="tag">About LVMH</span></div>
+      <h3>How much do you know about LVMH?</h3>
+      <div class="card-meta">Article <span>·</span> 5 min <span>·</span> 👁 23,272 <span>·</span> 09/07/2024</div>
+    </div>
+
+    <div class="card">
+      <div class="fake-img">
+        <div class="fake-img-inner" style="background:linear-gradient(135deg,#8fa89a,#6b8878); display:flex; align-items:center; justify-content:center;">
+          <div style="text-align:center; color:rgba(255,255,255,0.8);">
+            <div style="font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:300;">CREATION</div>
+            <div style="font-size:10px; letter-spacing:2px; margin-top:4px;">&amp; INNOVATION</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-tags"><span class="tag">Creativity</span><span class="tag">Sustainability</span></div>
+      <h3>Creating immersive visual experiences at Chaumet</h3>
+      <div class="card-meta">Video <span>·</span> 4 min <span>·</span> 👁 21,152 <span>·</span> 04/16/2025</div>
+    </div>
+
+    <div class="card">
+      <div class="fake-img">
+        <div class="fake-img-inner" style="background:linear-gradient(135deg,#7a9bbf,#5a7fa8); display:flex; align-items:center; justify-content:center;">
+          <div style="text-align:center; color:rgba(255,255,255,0.9);">
+            <div style="font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:300;">OPERATIONS</div>
+            <div style="font-size:10px; letter-spacing:2px; margin-top:4px;">&amp; SUPPLY CHAIN</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-tags"><span class="tag">Operations</span></div>
+      <h3>Managing Supply Chain &amp; Logistics at Fendi</h3>
+      <div class="card-meta">Video <span>·</span> 2 min <span>·</span> 👁 15,855 <span>·</span> 10/31/2023</div>
+    </div>
+
+  </div>
+  <button class="btn-outline">See All Content</button>
+</section>
+
+<!-- RECRUITMENT & CAREER ADVICE -->
+<section class="bg-cream">
+  <div class="section-title">Recruitment &amp; Career Advice</div>
+  <div class="content-grid">
+
+    <div class="card">
+      <div class="fake-img">
+        <div class="fake-img-inner" style="background:linear-gradient(135deg,#8a6a5a,#5a3a2a); display:flex; align-items:center; justify-content:center;">
+          <div style="text-align:center; color:rgba(255,255,255,0.9);">
+            <div style="font-size:20px; font-weight:600; letter-spacing:3px;">CARDS</div>
+            <div style="font-size:12px; font-weight:300; letter-spacing:2px; margin-top:4px;">ON THE TABLE</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-tags"><span class="tag">HR</span><span class="tag">Soft Skills</span></div>
+      <h3>What is the best advice you have received to thrive in your first job?</h3>
+      <div class="card-meta">Video <span>·</span> 3 min <span>·</span> 👁 3,287 <span>·</span> 03/19/2026</div>
+    </div>
+
+    <div class="card">
+      <div class="fake-img">
+        <div class="fake-img-inner" style="background:linear-gradient(135deg,#9a7a6a,#6a4a3a); display:flex; align-items:center; justify-content:center;">
+          <div style="text-align:center; color:rgba(255,255,255,0.9);">
+            <div style="font-size:20px; font-weight:600; letter-spacing:3px;">CARDS</div>
+            <div style="font-size:12px; font-weight:300; letter-spacing:2px; margin-top:4px;">ON THE TABLE</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-tags"><span class="tag">HR</span><span class="tag">Soft Skills</span></div>
+      <h3>In your opinion, what made the difference when you were recruited?</h3>
+      <div class="card-meta">Video <span>·</span> 3 min <span>·</span> 👁 1,591 <span>·</span> 03/19/2026</div>
+    </div>
+
+    <div class="card">
+      <div class="fake-img">
+        <div class="fake-img-inner" style="background:linear-gradient(135deg,#aa8a7a,#7a5a4a); display:flex; align-items:center; justify-content:center;">
+          <div style="text-align:center; color:rgba(255,255,255,0.9);">
+            <div style="font-size:20px; font-weight:600; letter-spacing:3px;">CARDS</div>
+            <div style="font-size:12px; font-weight:300; letter-spacing:2px; margin-top:4px;">ON THE TABLE</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-tags"><span class="tag">HR</span><span class="tag">Soft Skills</span></div>
+      <h3>If you had to choose only one, which soft skill is critical in the early years?</h3>
+      <div class="card-meta">Video <span>·</span> 3 min <span>·</span> 👁 1,523 <span>·</span> 03/19/2026</div>
+    </div>
+
+    <div class="card">
+      <div class="fake-img">
+        <div class="fake-img-inner" style="background:linear-gradient(135deg,#6a8a9a,#4a6a7a); display:flex; align-items:center; justify-content:center;">
+          <div style="text-align:center; color:rgba(255,255,255,0.9);">
+            <div style="font-size:20px; font-weight:600; letter-spacing:3px;">CARDS</div>
+            <div style="font-size:12px; font-weight:300; letter-spacing:2px; margin-top:4px;">ON THE TABLE</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-tags"><span class="tag">Growing @LVMH</span><span class="tag">HR</span><span class="tag">Soft Skills</span></div>
+      <h3>How can I develop my creativity at work?</h3>
+      <div class="card-meta">Video <span>·</span> 3 min <span>·</span> 👁 3,185 <span>·</span> 02/25/2026</div>
+    </div>
+
+  </div>
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <button class="btn-outline">See All Content</button>
+    <div class="nav-arrows">
+      <button class="arrow-btn">&#8249;</button>
+      <button class="arrow-btn">&#8250;</button>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTRATION BANNER -->
+<div class="reg-banner" style="padding: 60px;">
+  <div class="reg-inner">
+    <p>Registrations for the next INSIDE LVMH Certificate promotion will open on April 21, 2026.</p>
+    <button class="btn-reg">Log In</button>
+  </div>
+</div>
+
+<!-- FOCUS OF THE MONTH -->
+<section style="padding:0; background:white;">
+  <div class="focus-section">
+    <div class="focus-left">
+      <h2>Focus of the Month: Crafting Desirability</h2>
+      <div class="focus-img" style="height:300px; background:linear-gradient(135deg,#c9a0a0,#7a5550); display:flex; align-items:center; justify-content:center;">
+        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px; padding:16px; width:100%; height:100%;">
+          <div style="background:rgba(180,80,60,0.7); border-radius:50%; width:50px; height:70px; margin:auto;"></div>
+          <div style="background:rgba(120,40,30,0.8); border-radius:50%; width:40px; height:60px; margin:auto;"></div>
+          <div style="background:rgba(200,120,80,0.7); border-radius:50%; width:45px; height:65px; margin:auto;"></div>
+          <div style="background:rgba(160,60,50,0.8); border-radius:50%; width:35px; height:55px; margin:auto;"></div>
+        </div>
+      </div>
+      <p style="font-size:12px; color:var(--text-mid); line-height:1.7; margin-top:20px;">At LVMH, desirability is a subtle art mastered by exceptional talents who transform creative vision into unique products and experiences.</p>
+      <button class="btn-outline" style="margin-top:28px;">Discover More Content</button>
+    </div>
+    <div class="focus-right">
+      <div class="focus-card">
+        <div class="focus-card-img-real" style="background:linear-gradient(135deg,#c9a0b0,#a07080); display:flex; align-items:center; justify-content:center;">
+          <div style="text-align:center; color:white; font-size:10px; letter-spacing:1px;">BRAND<br>AMPLIFICATION</div>
+        </div>
+        <div class="focus-card-body">
+          <div class="card-tags"><span class="tag">Branding</span><span class="tag">Creativity</span></div>
+          <h4>Managing celebrity influence at Christian Dior Couture</h4>
+          <p style="font-size:10px; color:var(--text-light); margin-top:4px;">Video · 4 min · 2836 · 03/23/2026</p>
+          <p style="font-size:11px; color:var(--text-mid); margin-top:6px; line-height:1.5;">Josephine Marquardt, Celebrity Production Officer, shares insights on building visibility…</p>
+        </div>
+      </div>
+
+      <div class="focus-card">
+        <div class="focus-card-img-real" style="background:linear-gradient(135deg,#8fa89a,#6b8878); display:flex; align-items:center; justify-content:center;">
+          <div style="text-align:center; color:white; font-size:10px; letter-spacing:1px;">CREATION<br>&amp; INNOVATION</div>
+        </div>
+        <div class="focus-card-body">
+          <div class="card-tags"><span class="tag">Sustainability</span><span class="tag">Innovation</span><span class="tag">Creativity</span></div>
+          <h4>Developing iconic perfumes packaging at LVMH</h4>
+          <p style="font-size:10px; color:var(--text-light); margin-top:4px;">Video · 4 min · 5456 · 12/04/2025</p>
+          <p style="font-size:11px; color:var(--text-mid); margin-top:6px; line-height:1.5;">Meet Guillaume Lecoq, Packaging Development Project Manager at LVMH…</p>
+        </div>
+      </div>
+
+      <div class="focus-card">
+        <div class="focus-card-img-real" style="background:linear-gradient(135deg,#c9b090,#a09070); display:flex; align-items:center; justify-content:center;">
+          <div style="text-align:center; color:white; font-size:10px; letter-spacing:1px;">BRAND<br>AMPLIFICATION</div>
+        </div>
+        <div class="focus-card-body">
+          <div class="card-tags"><span class="tag">Creativity</span><span class="tag">Branding</span></div>
+          <h4>Building the LVMH brand platform</h4>
+          <p style="font-size:10px; color:var(--text-light); margin-top:4px;">Video · 6 min · 7255 · 07/11/2025</p>
+          <p style="font-size:11px; color:var(--text-mid); margin-top:6px; line-height:1.5;">Meet Kristine Drullion, Director of the Corporate Brand Strategy &amp; Activation at…</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOB OFFERS -->
+<div class="jobs-section">
+  <p>Discover our 5966 job offers</p>
+  <a href="#" class="btn-white">Apply Now</a>
+</div>
+
+<!-- LATEST NEWS -->
+<section class="news-section">
+  <div class="section-title">Latest News</div>
+  <div class="news-card">
+    <div class="news-card-body">
+      <div>
+        <h3>Women in Tech at LVMH: empowering diverse and ambitious journeys</h3>
+        <p>Hear from four inspiring women shaping the future of Tech at LVMH.</p>
+      </div>
+      <a href="#">See More</a>
+    </div>
+    <div class="news-img-real" style="background:linear-gradient(135deg,#2a4a6a,#1a2a4a);">
+      <div style="display:flex; gap:12px; padding:20px;">
+        <div style="width:50px; height:60px; border-radius:50% 50% 50% 50% / 60% 60% 40% 40%; background:#c9a0a0;"></div>
+        <div style="width:50px; height:60px; border-radius:50% 50% 50% 50% / 60% 60% 40% 40%; background:#a0c9b0; margin-top:8px;"></div>
+        <div style="width:50px; height:60px; border-radius:50% 50% 50% 50% / 60% 60% 40% 40%; background:#c9c0a0;"></div>
+        <div style="width:50px; height:60px; border-radius:50% 50% 50% 50% / 60% 60% 40% 40%; background:#a0b0c9; margin-top:8px;"></div>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex; justify-content:flex-end; margin-top:20px;">
+    <div class="nav-arrows" style="margin-top:0;">
+      <button class="arrow-btn">&#8249;</button>
+      <button class="arrow-btn">&#8250;</button>
+    </div>
+  </div>
+</section>
+
+<!-- SIGN UP BANNER -->
+<div class="signup-banner">
+  <div class="signup-inner">
+    <a href="#">Sign Up or Login for a Personalized Experience</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">INSIDE<span>LVMH</span></div>
+    </div>
+    <div class="footer-col">
+      <h4>Follow Us</h4>
+      <div class="social-icons">
+        <a href="#" title="Facebook">f</a>
+        <a href="#" title="Instagram">&#9312;</a>
+        <a href="#" title="YouTube">&#9654;</a>
+        <a href="#" title="Pinterest">P</a>
+        <a href="#" title="LinkedIn">in</a>
+        <a href="#" title="X">X</a>
+        <a href="#" title="TikTok">♪</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Newsletter</h4>
+      <a href="#">Register</a>
+    </div>
+    <div class="footer-col">
+      <h4>More Content About LVMH</h4>
+      <a href="#">LVMH.COM</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-links">
+      <a href="#">Legal Terms</a>
+      <a href="#">Personal Data</a>
+      <a href="#">Cookies Settings</a>
+    </div>
+    <span class="footer-accessibility">Accessibility: partially compliant</span>
+  </div>
+</footer>
+
+</body>
+</html>
